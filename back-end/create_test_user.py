@@ -15,8 +15,8 @@ with app.app_context():
     else:
         try:
             # Test user credentials
-            test_name = "Test User"
-            test_email = "test@example.com"
+            test_name = "Test User1"
+            test_email = "test1@example.com"
             test_password = "TestPass123!"  # Meets all requirements: 8+ chars, uppercase, lowercase, number, special char
             
             # Check if user already exists
