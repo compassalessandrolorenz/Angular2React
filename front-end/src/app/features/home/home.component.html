@@ -1,0 +1,70 @@
+<div class="home-container">
+  <header class="header">
+    <div class="logo">
+      <span class="logo-icon">📊</span>
+      MarketingConnect
+    </div>
+    <nav class="nav" aria-label="Main navigation">
+      <ng-container *ngIf="isAuthenticated; else guestNav">
+        <span class="welcome-message">Welcome, {{ currentUser?.name }}!</span>
+        <button (click)="logout()" class="btn-secondary" aria-label="Logout">
+          Logout
+        </button>
+      </ng-container>
+      <ng-template #guestNav>
+        <a routerLink="/login" class="btn-secondary">Login</a>
+        <a routerLink="/register" class="btn-primary">Register</a>
+      </ng-template>
+    </nav>
+  </header>
+
+  <main class="main-content">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <h1 id="hero-title">Welcome to MarketingConnect</h1>
+        <p class="hero-subtitle">Your comprehensive marketing solution platform</p>
+
+        <div class="cta-buttons" *ngIf="!isAuthenticated">
+          <a routerLink="/register" class="btn-primary btn-lg">Get Started Free</a>
+          <a routerLink="/login" class="btn-secondary btn-lg">Sign In</a>
+        </div>
+
+        <div class="authenticated-cta" *ngIf="isAuthenticated">
+          <a routerLink="/dashboard" class="btn-primary btn-lg">Go to Dashboard</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" aria-labelledby="features-title">
+      <h2 id="features-title">Everything You Need to Grow</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">📣</div>
+          <h3>Campaigns</h3>
+          <p>Create, manage, and track your marketing campaigns with ease.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">📈</div>
+          <h3>Analytics</h3>
+          <p>Get real-time insights into your campaign performance and ROI.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">👥</div>
+          <h3>Contacts</h3>
+          <p>Manage your customer database and segment your audience.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">🔗</div>
+          <h3>Integrations</h3>
+          <p>Connect with your favourite tools and automate your workflow.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2024 MarketingConnect. All rights reserved.</p>
+  </footer>
+</div>

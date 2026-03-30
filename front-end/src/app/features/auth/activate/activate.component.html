@@ -1,0 +1,33 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-logo">📊 MarketingConnect</div>
+
+    <!-- Loading State -->
+    <div class="state-panel" *ngIf="state === 'loading'" aria-live="polite">
+      <app-loading-spinner [visible]="true" message="Activating your account..."></app-loading-spinner>
+      <p class="state-text">Activating your account, please wait...</p>
+    </div>
+
+    <!-- Success State -->
+    <div class="state-panel state-success" *ngIf="state === 'success'" role="alert" aria-live="assertive">
+      <div class="state-icon" aria-hidden="true">✅</div>
+      <h1 class="state-title">Account Activated!</h1>
+      <p class="state-message">{{ message }}</p>
+      <p class="state-hint">You can now sign in with your credentials.</p>
+      <a routerLink="/login" class="btn-primary btn-full">Go to Login</a>
+    </div>
+
+    <!-- Error State -->
+    <div class="state-panel state-error" *ngIf="state === 'error'" role="alert" aria-live="assertive">
+      <div class="state-icon" aria-hidden="true">❌</div>
+      <h1 class="state-title">Activation Failed</h1>
+      <p class="state-message">{{ message }}</p>
+      <p class="state-hint">
+        The activation link may have expired (valid for 24 hours) or already been used.
+        Please register again to receive a new activation email.
+      </p>
+      <a routerLink="/register" class="btn-primary btn-full">Register Again</a>
+      <a routerLink="/login" class="btn-secondary btn-full" style="margin-top: 0.75rem;">Back to Login</a>
+    </div>
+  </div>
+</div>

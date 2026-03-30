@@ -1,0 +1,106 @@
+<div class="dashboard-container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" aria-label="Dashboard navigation">
+    <div class="sidebar-logo">
+      <span aria-hidden="true">📊</span> MarketingConnect
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" aria-current="page">
+        <span aria-hidden="true">🏠</span> Dashboard
+      </a>
+      <a href="#" class="nav-item">
+        <span aria-hidden="true">📣</span> Campaigns
+      </a>
+      <a href="#" class="nav-item">
+        <span aria-hidden="true">📈</span> Analytics
+      </a>
+      <a href="#" class="nav-item">
+        <span aria-hidden="true">👥</span> Contacts
+      </a>
+      <a href="#" class="nav-item">
+        <span aria-hidden="true">⚙️</span> Settings
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info" *ngIf="currentUser">
+        <div class="user-avatar" aria-hidden="true">
+          {{ currentUser.name.charAt(0).toUpperCase() }}
+        </div>
+        <div class="user-details">
+          <span class="user-name">{{ currentUser.name }}</span>
+          <span class="user-email">{{ currentUser.email }}</span>
+        </div>
+      </div>
+      <button
+        (click)="logout()"
+        class="btn-logout"
+        aria-label="Logout from MarketingConnect"
+      >
+        <span aria-hidden="true">🚪</span> Logout
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content" aria-labelledby="dashboard-title">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div>
+        <h1 id="dashboard-title" class="page-title">Dashboard</h1>
+        <p class="page-subtitle">
+          Welcome back, <strong>{{ currentUser?.name }}</strong>! Here's what's happening.
+        </p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-primary">+ New Campaign</button>
+      </div>
+    </header>
+
+    <!-- Stats Row -->
+    <section class="stats-row" aria-label="Key metrics">
+      <div class="stat-card">
+        <div class="stat-value">12</div>
+        <div class="stat-label">Total Campaigns</div>
+        <div class="stat-change positive">↑ 2 this month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">8,420</div>
+        <div class="stat-label">Total Reach</div>
+        <div class="stat-change positive">↑ 12% vs last month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">1,240</div>
+        <div class="stat-label">Contacts</div>
+        <div class="stat-change positive">↑ 34 new</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">24.3%</div>
+        <div class="stat-label">Avg. Open Rate</div>
+        <div class="stat-change negative">↓ 1.2% vs last month</div>
+      </div>
+    </section>
+
+    <!-- Feature Cards -->
+    <section class="features-section" aria-labelledby="features-heading">
+      <h2 id="features-heading" class="section-title">Quick Access</h2>
+      <div class="feature-grid">
+        <div
+          class="feature-card"
+          *ngFor="let card of featureCards; trackBy: trackByTitle"
+          role="article"
+        >
+          <div class="card-header">
+            <span class="card-icon" aria-hidden="true">{{ card.icon }}</span>
+            <span class="card-badge" *ngIf="card.badge">{{ card.badge }}</span>
+          </div>
+          <h3 class="card-title">{{ card.title }}</h3>
+          <p class="card-description">{{ card.description }}</p>
+          <button class="btn-card">Open →</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
